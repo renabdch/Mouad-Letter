@@ -15,9 +15,10 @@
 </body>
 </html>
 
+
 <!DOCTYPE html>
 
-<html lang="ary">
+<html lang="en">
 
 <head>
 
@@ -25,195 +26,357 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title> L Mouad ♡</title>
+<meta name="theme-color" content="#102d25">
+
+<title>For Mouad ♡</title>
 
 <style>
 
-* { box-sizing: border-box; }
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+
+  --green: #102d25;
+
+  --green2: #194638;
+
+  --pink: #ff9dbd;
+
+  --pink2: #ffd0df;
+
+  --cream: #fff5e9;
+
+  --gold: #eacb91;
+
+}
+
+* {
+
+  box-sizing: border-box;
+
+}
 
 body {
 
   margin: 0;
 
-  background: #fff0f4;
-
-  color: #71364c;
-
-  font-family: Georgia, serif;
-
-  text-align: center;
-
-}
-
-#game, #letter {
-
   min-height: 100vh;
 
-  padding: 30px 16px;
+  background:
+
+    radial-gradient(ellipse at top, #285444 0%, transparent 55%),
+
+    linear-gradient(145deg, #081c17, #102d25 55%, #071a15);
+
+  color: white;
+
+  font-family: 'DM Sans', sans-serif;
 
   display: flex;
 
-  flex-direction: column;
+  justify-content: center;
 
   align-items: center;
 
-  justify-content: center;
+  padding: 22px 14px;
+
+  overflow-x: hidden;
 
 }
 
-h1 { font-size: 32px; }
+.page {
 
-.subtitle {
+  width: 100%;
 
-  font-size: 16px;
+  max-width: 440px;
 
-  line-height: 1.9;
-
-  margin: 5px 0 20px;
-
-}
-
-.field {
-
-  width: min(85vw, 340px);
-
-  height: min(125vw, 490px);
+  text-align: center;
 
   position: relative;
 
-  overflow: hidden;
+}
 
-  border: 4px solid white;
+.top-label {
 
-  border-radius: 5px;
+  color: #d9c8a6;
 
-  background: repeating-linear-gradient(
+  font-size: 10px;
 
-    90deg,
+  letter-spacing: 4px;
 
-    #348653 0px,
+  text-transform: uppercase;
 
-    #348653 35px,
-
-    #398d59 35px,
-
-    #398d59 70px
-
-  );
-
-  box-shadow: 0 8px 25px #285b3b35;
+  margin-bottom: 12px;
 
 }
 
-.field-line {
+h1 {
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: 42px;
+
+  font-weight: 600;
+
+  margin: 0;
+
+  letter-spacing: 1px;
+
+}
+
+.subtitle {
+
+  color: #f2c5d5;
+
+  font-size: 13px;
+
+  margin: 9px 0 24px;
+
+}
+
+.intro {
+
+  background: rgba(255,255,255,.055);
+
+  border: 1px solid rgba(255,255,255,.12);
+
+  border-radius: 17px;
+
+  padding: 15px 17px;
+
+  margin-bottom: 17px;
+
+  color: #f7e9e7;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+
+}
+
+.intro strong {
+
+  color: var(--pink2);
+
+}
+
+/* FIELD */
+
+.field {
+
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 0.77;
+
+  max-height: 490px;
+
+  border-radius: 19px;
+
+  overflow: hidden;
+
+  border: 2px solid rgba(255,255,255,.25);
+
+  background:
+
+    repeating-linear-gradient(
+
+      90deg,
+
+      rgba(255,255,255,.025) 0px,
+
+      rgba(255,255,255,.025) 50px,
+
+      transparent 50px,
+
+      transparent 100px
+
+    ),
+
+    linear-gradient(90deg, #245b43, #2e704e, #245b43);
+
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+
+}
+
+.field::before {
+
+  content: "";
 
   position: absolute;
 
-  border: 2px solid #ffffffc9;
+  inset: 13px;
+
+  border: 1px solid rgba(255,255,255,.65);
+
+  border-radius: 4px;
 
   pointer-events: none;
 
 }
 
-.boundary { inset: 10px; }
+.midline {
 
-.halfway {
+  position: absolute;
+
+  left: 13px;
+
+  right: 13px;
 
   top: 50%;
 
-  left: 10px;
-
-  right: 10px;
-
-  border-top: 2px solid white;
+  border-top: 1px solid rgba(255,255,255,.5);
 
 }
 
 .center-circle {
 
-  width: 90px;
+  position: absolute;
 
-  height: 90px;
+  width: 105px;
+
+  height: 105px;
+
+  border: 1px solid rgba(255,255,255,.5);
 
   border-radius: 50%;
 
-  top: calc(50% - 45px);
-
-  left: calc(50% - 45px);
-
-}
-
-.top-box {
-
-  top: 10px;
-
-  left: 22%;
-
-  width: 56%;
-
-  height: 17%;
-
-  border-top: none;
-
-}
-
-.bottom-box {
-
-  bottom: 10px;
-
-  left: 22%;
-
-  width: 56%;
-
-  height: 17%;
-
-  border-bottom: none;
-
-}
-
-.goal {
-
-  position: absolute;
-
-  width: 32%;
-
-  height: 15px;
-
-  left: 34%;
-
-  top: 0;
-
-  border: 3px solid white;
-
-  border-top: 0;
-
-}
-
-.target {
-
-  position: absolute;
-
-  top: 22%;
+  top: 50%;
 
   left: 50%;
 
-  transform: translate(-50%, -50%);
-
-  font-size: 43px;
-
-  filter: drop-shadow(0 0 7px pink);
-
-  animation: pulse 1s infinite alternate;
+  transform: translate(-50%,-50%);
 
 }
 
-@keyframes pulse {
+.penalty {
 
-  to {
+  position: absolute;
 
-    transform: translate(-50%, -50%) scale(1.22);
+  left: 50%;
 
-  }
+  width: 52%;
+
+  height: 18%;
+
+  transform: translateX(-50%);
+
+  border: 1px solid rgba(255,255,255,.65);
+
+}
+
+.penalty.top {
+
+  top: 13px;
+
+}
+
+.penalty.bottom {
+
+  bottom: 13px;
+
+}
+
+.small-box {
+
+  position: absolute;
+
+  left: 50%;
+
+  width: 25%;
+
+  height: 8%;
+
+  transform: translateX(-50%);
+
+  border: 1px solid rgba(255,255,255,.6);
+
+}
+
+.small-box.top { top: 13px; }
+
+.small-box.bottom { bottom: 13px; }
+
+.goal-label {
+
+  position: absolute;
+
+  top: 8%;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  color: #ffe8ef;
+
+  font-size: 9px;
+
+  letter-spacing: 3px;
+
+  font-weight: 700;
+
+}
+
+.heart-target {
+
+  position: absolute;
+
+  top: 15%;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 75px;
+
+  height: 75px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 48px;
+
+  color: #ffb2ca;
+
+  text-shadow:
+
+    0 0 10px #ff6c9c,
+
+    0 0 25px #ff6c9c,
+
+    0 0 45px #ff8db0;
+
+  animation: heartbeat 1.5s infinite;
+
+  z-index: 3;
+
+}
+
+@keyframes heartbeat {
+
+  0%,100% { transform: translateX(-50%) scale(1); }
+
+  50% { transform: translateX(-50%) scale(1.12); }
+
+}
+
+.target-hint {
+
+  position: absolute;
+
+  top: 29%;
+
+  width: 100%;
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+
+  color: #ffe3ed;
 
 }
 
@@ -221,183 +384,586 @@ h1 { font-size: 32px; }
 
   position: absolute;
 
-  bottom: 12%;
+  width: 43px;
+
+  height: 43px;
+
+  bottom: 10%;
 
   left: 50%;
 
   transform: translateX(-50%);
 
+  z-index: 5;
+
   font-size: 39px;
 
-  z-index: 3;
+  line-height: 43px;
 
-  transition: bottom .75s ease, left .75s ease;
+  filter: drop-shadow(0 5px 3px rgba(0,0,0,.4));
 
-}
+  transition:
 
-.ball.shoot {
+    left 1s cubic-bezier(.2,.7,.2,1),
 
-  bottom: 75%;
+    bottom 1s cubic-bezier(.2,.7,.2,1),
 
-  left: 50%;
-
-  transform: translateX(-50%) rotate(720deg);
+    transform 1s ease;
 
 }
 
-.ball.miss {
+.ball.kicking {
 
-  left: 77%;
-
-  bottom: 70%;
-
-  transform: translateX(-50%) rotate(720deg);
+  transform: translateX(-50%) rotate(720deg) scale(.8);
 
 }
 
-button {
+.field-message {
 
-  background: #a84469;
+  position: absolute;
 
-  color: white;
+  top: 43%;
+
+  width: 100%;
+
+  left: 0;
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: 25px;
+
+  font-weight: 700;
+
+  color: #fff2e9;
+
+  text-shadow: 0 2px 10px rgba(0,0,0,.5);
+
+  opacity: 0;
+
+  transition: opacity .3s;
+
+  z-index: 8;
+
+  pointer-events: none;
+
+}
+
+.field-message.show {
+
+  opacity: 1;
+
+}
+
+.instructions {
+
+  color: #e6d9cf;
+
+  font-size: 11px;
+
+  margin: 15px 0 12px;
+
+}
+
+.stats {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 9px;
+
+  margin: 12px 0 16px;
+
+}
+
+.stat {
+
+  background: rgba(255,255,255,.07);
+
+  border: 1px solid rgba(255,255,255,.11);
+
+  border-radius: 12px;
+
+  padding: 9px 15px;
+
+  min-width: 105px;
+
+}
+
+.stat span {
+
+  display: block;
+
+  font-size: 9px;
+
+  color: #cbbda9;
+
+  letter-spacing: 1px;
+
+  margin-bottom: 3px;
+
+}
+
+.stat strong {
+
+  font-size: 15px;
+
+  color: #ffe0e9;
+
+}
+
+.shoot {
+
+  width: 100%;
 
   border: none;
 
-  border-radius: 30px;
+  border-radius: 14px;
 
-  padding: 14px 32px;
+  padding: 17px;
 
-  margin-top: 22px;
+  background: linear-gradient(110deg, #ff9fbd, #ffd2df);
+
+  color: #542638;
+
+  font-family: 'DM Sans', sans-serif;
+
+  font-size: 14px;
+
+  font-weight: 800;
+
+  letter-spacing: 3px;
+
+  box-shadow: 0 7px 22px rgba(255,145,180,.23);
+
+  cursor: pointer;
+
+  transition: .2s;
+
+}
+
+.shoot:active {
+
+  transform: scale(.97);
+
+}
+
+.shoot:disabled {
+
+  opacity: .55;
+
+  cursor: wait;
+
+}
+
+.footer {
+
+  color: #a9bdb1;
+
+  font-size: 9px;
+
+  letter-spacing: 2px;
+
+  margin-top: 20px;
+
+}
+
+/* LETTER */
+
+.letter-screen {
+
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(4,17,13,.92);
+
+  backdrop-filter: blur(12px);
+
+  display: none;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 22px;
+
+  z-index: 20;
+
+  overflow-y: auto;
+
+}
+
+.letter-screen.open {
+
+  display: flex;
+
+  animation: fadeIn .7s ease;
+
+}
+
+@keyframes fadeIn {
+
+  from { opacity: 0; }
+
+  to { opacity: 1; }
+
+}
+
+.letter {
+
+  width: 100%;
+
+  max-width: 390px;
+
+  background:
+
+    radial-gradient(ellipse at top left, #fffdf5, transparent 60%),
+
+    var(--cream);
+
+  color: #513d3a;
+
+  border-radius: 7px;
+
+  padding: 32px 25px;
+
+  position: relative;
+
+  box-shadow: 0 20px 70px rgba(0,0,0,.5);
+
+  border: 1px solid #e8d6c2;
+
+  animation: letterUp .8s cubic-bezier(.2,.8,.2,1);
+
+}
+
+@keyframes letterUp {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(35px) scale(.95);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+
+  }
+
+}
+
+.letter::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 9px;
+
+  border: 1px solid #e7c9c5;
+
+  pointer-events: none;
+
+}
+
+.letter-top {
+
+  color: #c17d8c;
+
+  font-size: 10px;
+
+  letter-spacing: 4px;
+
+  margin-bottom: 20px;
+
+}
+
+.letter h2 {
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: 30px;
+
+  font-weight: 600;
+
+  margin: 0 0 8px;
+
+  color: #754b51;
+
+}
+
+.letter-line {
+
+  width: 45px;
+
+  height: 2px;
+
+  background: #dca0aa;
+
+  margin: 15px auto 22px;
+
+}
+
+.letter p {
+
+  font-family: 'Playfair Display', serif;
 
   font-size: 17px;
 
-  font-family: inherit;
+  line-height: 1.9;
+
+  text-align: center;
+
+  margin: 0;
+
+  color: #634e49;
+
+}
+
+.letter-heart {
+
+  font-size: 29px;
+
+  margin-top: 23px;
+
+}
+
+.signature {
+
+  font-family: 'Playfair Display', serif;
+
+  font-style: italic;
+
+  color: #b47783;
+
+  font-size: 16px;
+
+  margin-top: 15px;
+
+}
+
+.close {
+
+  margin-top: 24px;
+
+  border: 1px solid #d7a5aa;
+
+  color: #875966;
+
+  background: transparent;
+
+  padding: 11px 23px;
+
+  border-radius: 30px;
+
+  font-family: 'DM Sans', sans-serif;
+
+  font-size: 11px;
+
+  letter-spacing: 1px;
 
   cursor: pointer;
 
 }
 
-button:disabled { opacity: .6; }
+/* CELEBRATION */
 
-#status {
+.confetti {
 
-  min-height: 30px;
+  position: fixed;
 
-  margin-top: 15px;
+  top: -20px;
 
-  font-size: 16px;
+  z-index: 30;
 
-}
+  pointer-events: none;
 
-#letter {
-
-  display: none;
-
-  background: #fff0f4;
+  animation: fall 3.5s linear forwards;
 
 }
 
-.paper {
+@keyframes fall {
 
-  background: #fffdf8;
+  to {
 
-  border: 1px solid #e8c6d1;
+    transform: translateY(110vh) rotate(700deg);
 
-  border-radius: 10px;
+    opacity: 0;
 
-  max-width: 430px;
-
-  padding: 35px 25px;
-
-  box-shadow: 0 10px 30px #7c34451c;
-
-  text-align: center;
-
-  line-height: 2;
+  }
 
 }
 
-.paper p {
+@media(max-width:360px) {
 
-  font-size: 19px;
+  h1 { font-size: 35px; }
 
-}
+  .letter { padding: 27px 19px; }
 
-#celebration {
-
-  display: none;
-
-  font-size: 30px;
-
-  margin: 10px;
-
-  animation: pulse .6s infinite alternate;
+  .letter p { font-size: 15px; }
 
 }
+/* COMPLETE MOBILE FIX */
 
-</style>
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 22px 14px;
+  overflow-x: hidden;
+}
+
+.page {
+  position: relative;
+  left: auto;
+  width: 100%;
+  max-width: 440px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.field,
+.intro,
+.stats,
+.shoot {
+  width: 100%;
+  max-width: 100%;
+}
+
+.stats {
+  flex-wrap: wrap;
+}
+
+.letter-screen {
+  width: 100%;
+  max-width: 100%;
+}
+</style
 
 </head>
 
 <body>
 
-<!-- L3BA DYAL KORA -->
+<main class="page">
 
-<section id="game">
+  <div class="top-label">A little surprise for someone special</div>
 
-  <h1>L Mouad ♡</h1>
+  <h1>Mouad ♡</h1>
 
-  <p class="subtitle">
+  <div class="subtitle">A little game, just for you.</div>
+
+  <div class="intro">
 
     3andi lik wa7d challenge sghir... ⚽<br>
 
-    Wach t9der tjib goal?
+    <strong>Wach t9der tjib goal?</strong><br>
 
-  </p>
-
-  <div class="field">
-
-    <div class="field-line boundary"></div>
-
-    <div class="field-line halfway"></div>
-
-    <div class="field-line center-circle"></div>
-
-    <div class="field-line top-box"></div>
-
-    <div class="field-line bottom-box"></div>
-
-    <div class="goal"></div>
-
-    <div class="target" id="target">💗</div>
-
-    <div class="ball" id="ball">⚽</div>
+    Khassk ghir t7awel twessel l9ora l l9alb. ♡
 
   </div>
 
-  <p id="status">
+  <section class="field" id="field">
 
-    7awel tdrab l9ora f l9alb! ♡
+    <div class="midline"></div>
 
-  </p>
+    <div class="center-circle"></div>
 
-  <button id="shoot" onclick="shootBall()">
+    <div class="penalty top"></div>
 
-    ⚽ DREB!
+    <div class="penalty bottom"></div>
+
+    <div class="small-box top"></div>
+
+    <div class="small-box bottom"></div>
+
+    <div class="goal-label">YOUR LITTLE GOAL ♡</div>
+
+    <div class="heart-target">♥</div>
+
+    <div class="target-hint">
+
+      7awel tdrab l9ora f l9alb! ♡
+
+    </div>
+
+    <div class="field-message" id="message"></div>
+
+    <div class="ball" id="ball">⚽</div>
+
+  </section>
+
+  <div class="instructions" id="instructions">
+
+    Klik 3la DREB bach tdrab l9ora!
+
+  </div>
+
+  <div class="stats">
+
+    <div class="stat">
+
+      <span>ATTEMPTS</span>
+
+      <strong id="attempts">0 / 3</strong>
+
+    </div>
+
+    <div class="stat">
+
+      <span>YOUR MISSION</span>
+
+      <strong>♥ 1 GOAL</strong>
+
+    </div>
+
+  </div>
+
+  <button class="shoot" id="shoot" onclick="kickBall()">
+
+    DREB! ⚽
 
   </button>
 
-  <div id="celebration">💗 ⚽ 💗</div>
+  <div class="footer">
 
-</section>
+    MADE WITH LOVE ♡ JUST FOR MOUAD
 
-<!-- RISALA -->
+  </div>
 
-<section id="letter">
+</main>
 
-  <h1>♡</h1>
+<!-- LOVE LETTER -->
 
-  <div class="paper">
+<div class="letter-screen" id="letterScreen">
+
+  <div class="letter">
+
+    <div class="letter-top">A LITTLE LETTER FOR YOU</div>
+
+    <h2>Dear Mouad ♡</h2>
+
+    <div class="letter-line"></div>
 
     <p>
 
@@ -405,9 +971,9 @@ button:disabled { opacity: .6; }
 
       3ando kolchi li kont kanetmna.
 
-      Nta a7la weld, w aktar wa7ed 7nin
+      Nta a7la weld, w aktar wa7ed
 
-      w kayhtem biya li 3reft f 7yati.
+      7nin w kayhtem biya li 3reft f 7yati.
 
       Ana m7doda bzaf 7it nta 7daya.
 
@@ -415,77 +981,183 @@ button:disabled { opacity: .6; }
 
     </p>
 
+    <div class="letter-heart">♡</div>
+
+    <div class="signature">
+
+      Always with love.
+
+    </div>
+
+    <button class="close" onclick="closeLetter()">
+
+      Close ♡
+
+    </button>
+
   </div>
 
-</section>
+</div>
 
 <script>
 
-let attempts = 0;
+let shots = 0;
 
-let shooting = false;
+let busy = false;
 
-function shootBall() {
+let finished = false;
 
-  if (shooting) return;
+const ball = document.getElementById("ball");
 
-  shooting = true;
+const message = document.getElementById("message");
 
-  attempts++;
+const shoot = document.getElementById("shoot");
 
-  const ball = document.getElementById("ball");
+const instructions = document.getElementById("instructions");
 
-  const status = document.getElementById("status");
+const attempts = document.getElementById("attempts");
 
-  const button = document.getElementById("shoot");
+const letterScreen = document.getElementById("letterScreen");
 
-  button.disabled = true;
+function kickBall() {
 
-  const scored = attempts >= 3 || Math.random() > 0.55;
+  if (busy || finished) return;
 
-  if (scored) {
+  busy = true;
 
-    ball.classList.add("shoot");
+  shots++;
 
-    status.textContent = "GOOOOOOL! BRAVO! ⚽";
+  attempts.textContent = shots + " / 3";
+
+  shoot.disabled = true;
+
+  message.classList.remove("show");
+
+  ball.classList.add("kicking");
+
+  // The third attempt is always a goal.
+
+  const goal = shots >= 3 || Math.random() < 0.48;
+
+  setTimeout(() => {
+
+    if (goal) {
+
+      scoreGoal();
+
+    } else {
+
+      missGoal();
+
+    }
+
+  }, 950);
+
+}
+
+function missGoal() {
+
+  const direction = Math.random() < 0.5 ? -1 : 1;
+
+  ball.style.left = direction === -1 ? "23%" : "77%";
+
+  ball.style.bottom = "67%";
+
+  message.textContent = "OHHH! 9RIBTI!";
+
+  message.classList.add("show");
+
+  instructions.textContent =
+
+    "9ribti! 3awed 7awel Mouad ♡";
+
+  setTimeout(() => {
+
+    ball.classList.remove("kicking");
+
+    ball.style.left = "50%";
+
+    ball.style.bottom = "10%";
 
     setTimeout(() => {
 
-      document.getElementById("celebration").style.display = "block";
+      message.classList.remove("show");
 
-      status.textContent = "BRAVO 3LIK! ♡";
+      shoot.disabled = false;
 
-      document.getElementById("target").textContent = "💖";
+      busy = false;
 
-      setTimeout(() => {
+    }, 650);
 
-        document.getElementById("game").style.display = "none";
+  }, 950);
 
-        document.getElementById("letter").style.display = "flex";
+}
 
-        window.scrollTo(0, 0);
+function scoreGoal() {
 
-      }, 1600);
+  finished = true;
 
-    }, 850);
+  ball.style.left = "50%";
 
-  } else {
+  ball.style.bottom = "77%";
 
-    ball.classList.add("miss");
+  message.textContent = "GOOOOOOL! BRAVO! ⚽";
 
-    status.textContent = "9ribti! 3awed 7awel Mouad ♡";
+  message.classList.add("show");
 
-    setTimeout(() => {
+  instructions.textContent =
 
-      ball.classList.remove("miss");
+    "BRAVO 3LIK! 3TITI GOAL! ♡";
 
-      shooting = false;
+  shoot.textContent = "YOU DID IT! ♥";
 
-      button.disabled = false;
+  createConfetti();
 
-    }, 1000);
+  setTimeout(() => {
+
+    letterScreen.classList.add("open");
+
+  }, 1700);
+
+}
+
+function createConfetti() {
+
+  const symbols = ["♡", "♥", "✦", "✧", "💗"];
+
+  for (let i = 0; i < 35; i++) {
+
+    const item = document.createElement("div");
+
+    item.className = "confetti";
+
+    item.textContent =
+
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+
+    item.style.fontSize = (12 + Math.random() * 18) + "px";
+
+    item.style.color =
+
+      Math.random() > 0.5 ? "#ff9dbd" : "#ffe4b5";
+
+    item.style.animationDuration =
+
+      (2.5 + Math.random() * 2) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 5000);
 
   }
+
+}
+
+function closeLetter() {
+
+  letterScreen.classList.remove("open");
 
 }
 
