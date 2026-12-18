@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <script src="render.js"></script><!-- defines canvas, ctx, draw() -->
+  <script src="input.js"></script><!-- attaches keyboard + touch listeners -->
+  <script src="game.js"></script> <!-- state, loop, boot -->
+
+</body>
+</html>
+
+<!DOCTYPE html>
+
+<html lang="ary">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title> L Mouad ♡</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  background: #fff0f4;
+
+  color: #71364c;
+
+  font-family: Georgia, serif;
+
+  text-align: center;
+
+}
+
+#game, #letter {
+
+  min-height: 100vh;
+
+  padding: 30px 16px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+}
+
+h1 { font-size: 32px; }
+
+.subtitle {
+
+  font-size: 16px;
+
+  line-height: 1.9;
+
+  margin: 5px 0 20px;
+
+}
+
+.field {
+
+  width: min(85vw, 340px);
+
+  height: min(125vw, 490px);
+
+  position: relative;
+
+  overflow: hidden;
+
+  border: 4px solid white;
+
+  border-radius: 5px;
+
+  background: repeating-linear-gradient(
+
+    90deg,
+
+    #348653 0px,
+
+    #348653 35px,
+
+    #398d59 35px,
+
+    #398d59 70px
+
+  );
+
+  box-shadow: 0 8px 25px #285b3b35;
+
+}
+
+.field-line {
+
+  position: absolute;
+
+  border: 2px solid #ffffffc9;
+
+  pointer-events: none;
+
+}
+
+.boundary { inset: 10px; }
+
+.halfway {
+
+  top: 50%;
+
+  left: 10px;
+
+  right: 10px;
+
+  border-top: 2px solid white;
+
+}
+
+.center-circle {
+
+  width: 90px;
+
+  height: 90px;
+
+  border-radius: 50%;
+
+  top: calc(50% - 45px);
+
+  left: calc(50% - 45px);
+
+}
+
+.top-box {
+
+  top: 10px;
+
+  left: 22%;
+
+  width: 56%;
+
+  height: 17%;
+
+  border-top: none;
+
+}
+
+.bottom-box {
+
+  bottom: 10px;
+
+  left: 22%;
+
+  width: 56%;
+
+  height: 17%;
+
+  border-bottom: none;
+
+}
+
+.goal {
+
+  position: absolute;
+
+  width: 32%;
+
+  height: 15px;
+
+  left: 34%;
+
+  top: 0;
+
+  border: 3px solid white;
+
+  border-top: 0;
+
+}
+
+.target {
+
+  position: absolute;
+
+  top: 22%;
+
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  font-size: 43px;
+
+  filter: drop-shadow(0 0 7px pink);
+
+  animation: pulse 1s infinite alternate;
+
+}
+
+@keyframes pulse {
+
+  to {
+
+    transform: translate(-50%, -50%) scale(1.22);
+
+  }
+
+}
+
+.ball {
+
+  position: absolute;
+
+  bottom: 12%;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  font-size: 39px;
+
+  z-index: 3;
+
+  transition: bottom .75s ease, left .75s ease;
+
+}
+
+.ball.shoot {
+
+  bottom: 75%;
+
+  left: 50%;
+
+  transform: translateX(-50%) rotate(720deg);
+
+}
+
+.ball.miss {
+
+  left: 77%;
+
+  bottom: 70%;
+
+  transform: translateX(-50%) rotate(720deg);
+
+}
+
+button {
+
+  background: #a84469;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 30px;
+
+  padding: 14px 32px;
+
+  margin-top: 22px;
+
+  font-size: 17px;
+
+  font-family: inherit;
+
+  cursor: pointer;
+
+}
+
+button:disabled { opacity: .6; }
+
+#status {
+
+  min-height: 30px;
+
+  margin-top: 15px;
+
+  font-size: 16px;
+
+}
+
+#letter {
+
+  display: none;
+
+  background: #fff0f4;
+
+}
+
+.paper {
+
+  background: #fffdf8;
+
+  border: 1px solid #e8c6d1;
+
+  border-radius: 10px;
+
+  max-width: 430px;
+
+  padding: 35px 25px;
+
+  box-shadow: 0 10px 30px #7c34451c;
+
+  text-align: center;
+
+  line-height: 2;
+
+}
+
+.paper p {
+
+  font-size: 19px;
+
+}
+
+#celebration {
+
+  display: none;
+
+  font-size: 30px;
+
+  margin: 10px;
+
+  animation: pulse .6s infinite alternate;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- L3BA DYAL KORA -->
+
+<section id="game">
+
+  <h1>L Mouad ♡</h1>
+
+  <p class="subtitle">
+
+    3andi lik wa7d challenge sghir... ⚽<br>
+
+    Wach t9der tjib goal?
+
+  </p>
+
+  <div class="field">
+
+    <div class="field-line boundary"></div>
+
+    <div class="field-line halfway"></div>
+
+    <div class="field-line center-circle"></div>
+
+    <div class="field-line top-box"></div>
+
+    <div class="field-line bottom-box"></div>
+
+    <div class="goal"></div>
+
+    <div class="target" id="target">💗</div>
+
+    <div class="ball" id="ball">⚽</div>
+
+  </div>
+
+  <p id="status">
+
+    7awel tdrab l9ora f l9alb! ♡
+
+  </p>
+
+  <button id="shoot" onclick="shootBall()">
+
+    ⚽ DREB!
+
+  </button>
+
+  <div id="celebration">💗 ⚽ 💗</div>
+
+</section>
+
+<!-- RISALA -->
+
+<section id="letter">
+
+  <h1>♡</h1>
+
+  <div class="paper">
+
+    <p>
+
+      3omri ma tkhayelt nl9a chi wa7ed
+
+      3ando kolchi li kont kanetmna.
+
+      Nta a7la weld, w aktar wa7ed 7nin
+
+      w kayhtem biya li 3reft f 7yati.
+
+      Ana m7doda bzaf 7it nta 7daya.
+
+      3omri ma nb3ed 3lik. 💘
+
+    </p>
+
+  </div>
+
+</section>
+
+<script>
+
+let attempts = 0;
+
+let shooting = false;
+
+function shootBall() {
+
+  if (shooting) return;
+
+  shooting = true;
+
+  attempts++;
+
+  const ball = document.getElementById("ball");
+
+  const status = document.getElementById("status");
+
+  const button = document.getElementById("shoot");
+
+  button.disabled = true;
+
+  const scored = attempts >= 3 || Math.random() > 0.55;
+
+  if (scored) {
+
+    ball.classList.add("shoot");
+
+    status.textContent = "GOOOOOOL! BRAVO! ⚽";
+
+    setTimeout(() => {
+
+      document.getElementById("celebration").style.display = "block";
+
+      status.textContent = "BRAVO 3LIK! ♡";
+
+      document.getElementById("target").textContent = "💖";
+
+      setTimeout(() => {
+
+        document.getElementById("game").style.display = "none";
+
+        document.getElementById("letter").style.display = "flex";
+
+        window.scrollTo(0, 0);
+
+      }, 1600);
+
+    }, 850);
+
+  } else {
+
+    ball.classList.add("miss");
+
+    status.textContent = "9ribti! 3awed 7awel Mouad ♡";
+
+    setTimeout(() => {
+
+      ball.classList.remove("miss");
+
+      shooting = false;
+
+      button.disabled = false;
+
+    }, 1000);
+
+  }
+
+}
+
+</script>
+
+</body>
+
+</html>
